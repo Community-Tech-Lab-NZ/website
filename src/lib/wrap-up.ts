@@ -82,6 +82,15 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
         "It took software engineers and volunteers, advisors, an assessment panel, a steering group, people working behind the scenes, our partners, and the organisations themselves, who gave their time to make the tools fit. We'll be crediting everyone by name on our website.",
       ],
       sections: [
+        // First, and not after the Hui: the video is the whole programme, not the night.
+        {
+          label: "The programme in 40 seconds",
+          image: POSTER,
+          paragraphs: [
+            "We made a short video about the programme, and this is the first time we've shared it. It's the quickest way to see what the five weeks looked like.",
+          ],
+          cta: { label: "Watch the video", href: VIDEO_URL, gold: false },
+        },
         // One section, no rules between the tools: they are one piece of work.
         {
           label: "What the teams made",
@@ -108,14 +117,6 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
             `There are more photos from the night at [communitytechlab.co.nz/showcase-hui](${GALLERY_URL}).`,
           ],
           montage: MONTAGE,
-        },
-        {
-          label: "Watch the video",
-          image: POSTER,
-          paragraphs: [
-            "We made a short video about the programme, and this is the first time we've shared it. It runs for 40 seconds, and it's the quickest way to see what the programme looked like.",
-          ],
-          cta: { label: "Watch the video", href: VIDEO_URL, gold: false },
         },
         {
           label: "In their words",

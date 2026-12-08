@@ -59,11 +59,11 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
       preheader:
         "Three new tools for local community organisations, the Showcase Hui, and our short video, out for the first time.",
       eyebrow: "2026 wrap-up",
-      heading: "Here's what you helped make.",
+      heading: "Community Tech Lab 2026 is Wrapped Up",
       lede: "Over five weeks this spring, three teams of local software engineers built free tools for three Queenstown Lakes community organisations. Here's how it went, and a short video of it.",
       intro: [
         "Kia ora koutou,",
-        "Community Tech Lab 2026 is wrapping up. The tools are made and in each organisation's hands, with training and handover under way, and the teams showed their work at the Showcase Hui on 26 November.",
+        "The tools are made and in each organisation's hands, with training and handover under way, and the teams showed their work at the Showcase Hui on 26 November.",
         "Before the year ends, we wanted to say thank you to everyone who followed along, and share what came out of it.",
       ],
       sections: [

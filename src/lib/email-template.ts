@@ -159,7 +159,12 @@ export type EmailImage = {
   h: number;
   /** The photographer, where one is known. Rendered under the image. */
   credit?: string;
+  /** Makes the image a link, e.g. a video poster pointing at the video. */
+  href?: string;
 };
+
+/** Someone else's words, with who said them. */
+export type EmailQuote = { text: string; by: string };
 
 /* A labelled run of the body, for messages long enough to need finding your
  * place in.
@@ -209,7 +214,10 @@ export type EmailSection = {
   list?: EmailList;
   /** Caret by default; "number" where the order carries meaning. */
   listMarker?: EmailListMarker;
-  /** A full-width Kōwhai button closing the section, for the one action the message is for. */
+  /** Quotes after the paragraphs, each with its attribution. */
+  quotes?: EmailQuote[];
+  /** A full-width button closing the section, for the one action the message is for.
+   *  Kōwhai unless `gold: false`, which keeps the header rule the only gold thing. */
   cta?: EmailCta;
   /** Labels above values, for short labels like When and Where that are read first. */
   metaLabelsFirst?: boolean;
@@ -289,6 +297,8 @@ export type EmailContent = {
   logos?: EmailLogoWall;
   /** Set on broadcast mail only. See `EmailBulk`. */
   bulk?: EmailBulk;
+  /** Replaces the site's FOOTER_NOTE under the name in the footer. */
+  footerNote?: string;
   /** Applicant mail is sent from an address that bounces, and has to say so.
    *  Programme mail has a working reply-to, so it must not. */
   unmonitored: boolean;
@@ -553,9 +563,13 @@ function htmlImage(image: EmailImage): string {
     ? `<p style="margin:8px 0 0;font-family:${MONO};font-size:10px;line-height:1.4;letter-spacing:0.12em;text-transform:uppercase;color:${INK_MUTED};">${escapeHtml(image.credit)}</p>`
     : "";
 
+  const linked = image.href
+    ? `<a href="${escapeHtml(image.href)}" style="display:block;border:0;outline:none;text-decoration:none;">${img}</a>`
+    : img;
+
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:26px;">
       <tr>
-        <td>${img}${credit}</td>
+        <td>${linked}${credit}</td>
       </tr>
     </table>`;
 }
@@ -622,6 +636,7 @@ function htmlSection(section: EmailSection): string {
     section.image ? htmlImage(section.image) : "",
     ...(section.paragraphs ?? []).map((text, i) => htmlParagraph(text, i === 0 && !section.image ? 14 : 18)),
     section.list?.length ? htmlList(section.list, 20, section.listMarker) : "",
+    ...(section.quotes ?? []).map(htmlAttributedQuote),
     section.meta?.length ? htmlMeta(section.meta, section.metaLabelsFirst) : "",
     section.cta ? htmlCta(section.cta, true) : "",
   ]
@@ -645,7 +660,7 @@ function htmlCta(cta: EmailCta, full = false): string {
   // near-square corners, no shadow, exactly as the site draws it.
   // Gold buttons carry an Ink label (8.2:1). Keep to one per screen, as the brand asks.
   const width = full ? ` width="100%" style="width:100%;margin-top:28px;"` : ` style="margin-top:32px;"`;
-  const gold = full || cta.gold;
+  const gold = full ? cta.gold !== false : cta.gold;
   const link = full
     ? "display:block;padding:20px 24px;font-size:19px;text-align:center;"
     : "display:inline-block;padding:15px 30px;font-size:16px;";
@@ -746,6 +761,17 @@ function htmlLogoWall(wall: EmailLogoWall): string {
             ${rows.join("\n")}
           </table>
           ${funder}
+        </td>
+      </tr>
+    </table>`;
+}
+
+function htmlAttributedQuote(quote: EmailQuote): string {
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:24px;">
+      <tr>
+        <td style="padding:4px 0 4px 20px;border-left:2px solid ${FERN};">
+          <p style="margin:0;font-family:${BODY};font-size:17px;line-height:1.55;color:${INK};">\u201C${escapeHtml(quote.text)}\u201D</p>
+          <p style="margin:8px 0 0;font-family:${BODY};font-size:14px;line-height:1.5;color:${INK_MUTED};">${escapeHtml(quote.by)}</p>
         </td>
       </tr>
     </table>`;
@@ -861,7 +887,7 @@ export function renderHtmlEmail(content: EmailContent): string {
       : "",
     `<p style="margin:0;font-family:${BODY};font-size:13px;line-height:1.6;color:${INK_MUTED};">
         <strong style="font-family:${DISPLAY};font-weight:700;color:${INK};">Community Tech Lab</strong><br>
-        ${escapeHtml(FOOTER_NOTE)}<br>
+        ${escapeHtml(content.footerNote ?? FOOTER_NOTE)}<br>
         ${htmlLink(PRODUCTION_URL, PRODUCTION_URL.replace(/^https:\/\//, ""))}
       </p>`,
     content.bulk
@@ -994,6 +1020,9 @@ export function renderTextEmail(content: EmailContent): string {
     }
     for (const paragraph of section.paragraphs ?? []) blocks.push(wrap(paragraph));
     if (section.list?.length) blocks.push(textList(section.list, section.listMarker));
+    for (const quote of section.quotes ?? []) {
+      blocks.push(`${wrap(`\u201C${quote.text}\u201D`)}\n${wrap(quote.by)}`);
+    }
     if (section.meta?.length) {
       blocks.push(section.meta.map((item) => `${item.label}: ${item.value}`).join("\n"));
     }
@@ -1039,7 +1068,7 @@ export function renderTextEmail(content: EmailContent): string {
     content.unmonitored
       ? wrap("This address is not monitored, so please do not reply to this email.")
       : "",
-    ["Community Tech Lab", FOOTER_NOTE, PRODUCTION_URL].join("\n"),
+    ["Community Tech Lab", content.footerNote ?? FOOTER_NOTE, PRODUCTION_URL].join("\n"),
     content.bulk
       ? [
           content.bulk.postalAddress ?? "",

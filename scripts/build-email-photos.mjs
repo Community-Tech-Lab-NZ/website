@@ -190,6 +190,23 @@ const PHOTOS = [
     alt: "A software engineer talking it through with two people from the organisation, at a desk of screens",
     use: "reminder",
   },
+
+  /* THE 2026 WRAP-UP. Showcase Hui, 26 November, picked from the QRC set
+   * (see ../QRC/catalogue.md). Both are already 3:2. */
+  {
+    out: "hui-dark-sky-team",
+    src: "hui-dark-sky-team.jpg", // QRC/025A0088.jpg
+    alt: "The Dark Sky team at the front of the room at QRC, with their sky quality readings app on the big screen",
+    credit: "Jade Lillian Creative",
+    use: "wrap-up",
+  },
+  {
+    out: "hui-audience-applause",
+    src: "hui-audience-applause.jpg", // QRC/025A0540.jpg
+    alt: "People in the audience smiling and applauding a team at the Showcase Hui",
+    credit: "Jade Lillian Creative",
+    use: "wrap-up",
+  },
 ];
 
 /* Only the three that ship, unless asked for all of them.
@@ -276,6 +293,30 @@ if (!ALL) console.log("\nPass --all to build the spares as well.");
  * photographs are the whole weight of this email. 300KB is about two seconds on
  * a bad 4G connection, which is the point at which images start arriving after
  * the reader has finished reading. */
+/* The promo video's poster for email, with a play button baked in.
+ *
+ * Email cannot play video, and a CSS overlay does not survive Outlook or Gmail,
+ * so the button is part of the image. 16:9 to match the video itself. */
+{
+  const w = EMAIL_W;
+  const h = Math.round((w * 9) / 16);
+  const r = 34;
+  const play = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+      <circle cx="${w / 2}" cy="${h / 2}" r="${r}" fill="#14211A" fill-opacity="0.88"/>
+      <polygon points="${w / 2 - 10},${h / 2 - 15} ${w / 2 - 10},${h / 2 + 15} ${w / 2 + 16},${h / 2}" fill="#F3EFE3"/>
+    </svg>`,
+  );
+  const poster = await sharp(join(ROOT, "public", "video", "promo-poster.jpg"))
+    .resize({ width: w, height: h, fit: "cover" })
+    .composite([{ input: play }])
+    .jpeg({ quality: 78, chromaSubsampling: "4:4:4", mozjpeg: true })
+    .toBuffer({ resolveWithObject: true });
+  writeFileSync(join(OUT_EMAIL, "promo-poster-play.jpg"), poster.data);
+  built.push({ name: "promo-poster-play", use: "wrap-up", w, h, emailKb: poster.data.length / 1024, siteKb: 0 });
+  console.log(`  ${"wrap-up".padEnd(13)} ${"promo-poster-play".padEnd(28)} w: ${w}, h: ${h}   email ${(poster.data.length / 1024).toFixed(0)}KB`);
+}
+
 for (const use of new Set(built.map((b) => b.use).filter(Boolean))) {
   const total = built.filter((b) => b.use === use).reduce((sum, b) => sum + b.emailKb, 0);
   if (total > 300) {

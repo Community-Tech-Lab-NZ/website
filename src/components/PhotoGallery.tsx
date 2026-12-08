@@ -130,11 +130,10 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
               sizes="100vw"
               className="h-auto max-h-[calc(100dvh-13rem)] w-auto max-w-full rounded-card object-contain"
             />
-            <p className="max-w-[60ch] text-center text-body-sm text-oat/80" aria-live="polite">
-              {photo.alt}
-              <span className="ml-2 font-meta text-oat/60">
-                {(index ?? 0) + 1} of {photos.length}
-              </span>
+            {/* The description is announced, not shown: it's written for screen readers. */}
+            <p className="font-meta text-body-sm text-oat/60" aria-live="polite">
+              <span className="sr-only">{photo.alt}. </span>
+              {(index ?? 0) + 1} of {photos.length}
             </p>
 
             <button

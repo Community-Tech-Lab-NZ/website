@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { AudiencePath } from "@/components/AudiencePath";
 import { Button } from "@/components/Button";
 import { ClosingCta } from "@/components/ClosingCta";
@@ -136,6 +137,14 @@ export default function HomePage() {
             <source src="/video/promo-1080p.mp4" type="video/mp4" />
             <a href="/video/promo-1080p.mp4">Download the video</a>
           </video>
+          <Note muted className="mt-4">
+            <Link
+              href="/showcase-hui"
+              className="ctl-link-grow text-ink underline decoration-kowhai underline-offset-[var(--link-underline-offset)] hover:decoration-fern"
+            >
+              Photos from the Showcase Hui
+            </Link>
+          </Note>
         </Reveal>
       </Section>
 

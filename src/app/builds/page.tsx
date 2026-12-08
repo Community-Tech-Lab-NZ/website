@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -205,7 +206,13 @@ export default function BuildsPage() {
                     RSVP on Humanitix
                   </Button>
                 </>
-              ) : null}
+              ) : (
+                <Body className="mt-4">
+                  <Link href="/showcase-hui" className={LINK}>
+                    Photos from the night
+                  </Link>
+                </Body>
+              )}
             </div>
             <div>
               <Eyebrow className="mb-4">Open source</Eyebrow>

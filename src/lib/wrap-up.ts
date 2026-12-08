@@ -1,5 +1,5 @@
 import type { Message } from "./email";
-import type { EmailImage } from "./email-template";
+import type { EmailImage, EmailMontage } from "./email-template";
 import { CREDIT_WALL, LIST_REASON, partnerLink } from "./broadcast";
 import { FUNDER_URL } from "./navigation";
 import { PRODUCTION_URL } from "./site";
@@ -9,24 +9,38 @@ import { PRODUCTION_URL } from "./site";
  * thanks, since the site credits everyone. No figures, budget or survey results. */
 
 export const VIDEO_URL = `${PRODUCTION_URL}/#video`;
+export const GALLERY_URL = `${PRODUCTION_URL}/showcase-hui`;
 
+// Files are 2x (scripts/build-email-photos.mjs); w and h are the display size.
 const PHOTOS = `${PRODUCTION_URL}/images/email`;
+const CREDIT_PHOTOS = "Jade Lillian Creative";
 
-// Same alt text as scripts/build-email-photos.mjs.
 const HUI_TEAM: EmailImage = {
-  src: `${PHOTOS}/hui-dark-sky-team.jpg`,
+  src: `${PHOTOS}/wrap-dark-sky-team.jpg`,
   alt: "The Dark Sky team at the front of the room at QRC, with their sky quality readings app on the big screen",
   w: 536,
   h: 357,
-  credit: "Jade Lillian Creative",
+  credit: CREDIT_PHOTOS,
 };
 
 const HERO: EmailImage = {
-  src: `${PHOTOS}/hui-group-terrace.jpg`,
+  src: `${PHOTOS}/wrap-hero.jpg`,
   alt: "Everyone from the Showcase Hui together on the QRC terrace, with the mountain behind and a sapling held up in the middle",
   w: 600,
   h: 400,
-  credit: "Jade Lillian Creative",
+  credit: CREDIT_PHOTOS,
+};
+
+const square = (file: string, alt: string): EmailImage => ({ src: `${PHOTOS}/${file}.jpg`, alt, w: 172, h: 172 });
+
+const MONTAGE: EmailMontage = {
+  images: [
+    square("wrap-montage-presenters", "Two presenters smiling at the audience, one waving"),
+    square("wrap-montage-applause", "People in the audience smiling and applauding"),
+    square("wrap-montage-terrace", "Guests talking on the terrace behind a sapling, with the mountain beyond"),
+  ],
+  href: GALLERY_URL,
+  credit: CREDIT_PHOTOS,
 };
 
 const POSTER: EmailImage = {
@@ -91,7 +105,9 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
           image: HUI_TEAM,
           paragraphs: [
             "On 26 November we got together at Queenstown Resort College to see the work. Each team presented its tool alongside the organisation it was made for, and the night carried on over food and drinks. Thank you to QRC for hosting us, and to everyone who came along.",
+            `There are more photos from the night at [communitytechlab.co.nz/showcase-hui](${GALLERY_URL}).`,
           ],
+          montage: MONTAGE,
         },
         {
           label: "Watch the video",

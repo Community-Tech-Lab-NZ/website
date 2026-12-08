@@ -169,6 +169,9 @@ export type EmailQuote = { text: string; by: string };
 /** A short titled entry, for things that belong together under one label. */
 export type EmailItem = { title: string; text: string };
 
+/** Photographs side by side in one row. Same size each, `w` and `h` as in EmailImage. */
+export type EmailMontage = { images: EmailImage[]; href: string; credit?: string };
+
 /* A labelled run of the body, for messages long enough to need finding your
  * place in.
  *
@@ -219,6 +222,8 @@ export type EmailSection = {
   listMarker?: EmailListMarker;
   /** Titled entries inside one section, with no rules between them. */
   items?: EmailItem[];
+  /** A row of small photographs after the paragraphs, each linked to `href`. */
+  montage?: EmailMontage;
   /** Quotes after the paragraphs, each with its attribution. */
   quotes?: EmailQuote[];
   /** A full-width button closing the section, for the one action the message is for.
@@ -659,6 +664,7 @@ function htmlSection(section: EmailSection): string {
       htmlItem(item, i === 0 && !section.image && !section.paragraphs?.length ? 14 : 24),
     ),
     ...(section.quotes ?? []).map(htmlAttributedQuote),
+    section.montage ? htmlMontage(section.montage) : "",
     section.meta?.length ? htmlMeta(section.meta, section.metaLabelsFirst) : "",
     section.cta ? htmlCta(section.cta, true) : "",
   ]
@@ -786,6 +792,25 @@ function htmlLogoWall(wall: EmailLogoWall): string {
         </td>
       </tr>
     </table>`;
+}
+
+/* A fixed row: a table does not reflow, so three stay three on a phone,
+ * which is the point of a montage. Gaps are cell padding, not margins. */
+function htmlMontage(montage: EmailMontage): string {
+  const n = montage.images.length;
+  const cells = montage.images
+    .map((image, i) => {
+      const pad = `padding:0 ${i === n - 1 ? 0 : 4}px 0 ${i === 0 ? 0 : 4}px;`;
+      const img = `<img src="${escapeHtml(image.src)}" width="${image.w}" height="${image.h}" alt="${escapeHtml(image.alt)}" style="display:block;border:0;outline:none;text-decoration:none;width:100%;max-width:100%;height:auto;font-family:${BODY};font-size:12px;line-height:1.4;color:${INK_MUTED};">`;
+      return `<td width="${Math.floor(100 / n)}%" valign="top" style="${pad}"><a href="${escapeHtml(montage.href)}" style="display:block;border:0;outline:none;text-decoration:none;">${img}</a></td>`;
+    })
+    .join("");
+  const credit = montage.credit
+    ? `<p style="margin:8px 0 0;font-family:${MONO};font-size:10px;line-height:1.4;letter-spacing:0.12em;text-transform:uppercase;color:${INK_MUTED};">${escapeHtml(montage.credit)}</p>`
+    : "";
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin-top:24px;table-layout:fixed;">
+      <tr>${cells}</tr>
+    </table>${credit}`;
 }
 
 function htmlItem(item: EmailItem, top: number): string {
@@ -1051,6 +1076,10 @@ export function renderTextEmail(content: EmailContent): string {
     for (const paragraph of section.paragraphs ?? []) blocks.push(wrap(paragraph));
     if (section.list?.length) blocks.push(textList(section.list, section.listMarker));
     for (const item of section.items ?? []) blocks.push(`${wrap(item.title)}\n${wrap(item.text)}`);
+    if (section.montage) {
+      const credit = section.montage.credit ? `. Photographs by ${section.montage.credit}` : "";
+      blocks.push(wrap(`[${section.montage.images.map((i) => i.alt).join("; ")}${credit}]`));
+    }
     for (const quote of section.quotes ?? []) {
       blocks.push(`${wrap(`\u201C${quote.text}\u201D`)}\n${wrap(quote.by)}`);
     }

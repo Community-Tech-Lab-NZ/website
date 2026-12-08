@@ -83,6 +83,8 @@ export const ROUTES = [
   { path: "/organisations", priority: 0.8 },
   { path: "/developers", priority: 0.8 },
   { path: "/about", priority: 0.6 },
+  // Photos from the Hui: out of the nav, linked from the video and /builds.
+  { path: "/showcase-hui", priority: 0.4 },
   { path: "/terms", priority: 0.3 },
   { path: "/privacy", priority: 0.3 },
 ] as const;

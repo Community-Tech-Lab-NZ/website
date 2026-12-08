@@ -57,41 +57,33 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
     replyTo: "stephens.giovanni@gmail.com",
     content: {
       preheader:
-        "Three new tools for local community organisations, the Showcase Hui, and our short video, out for the first time.",
+        "New tools for local community organisations, the Showcase Hui, and our short video, out for the first time.",
       hero: HERO,
       eyebrow: "2026 wrap-up",
       heading: "Community Tech Lab 2026 is Wrapped Up",
-      lede: "Over five weeks in October and November, three teams of local software engineers built free tools for three Queenstown Lakes community organisations. Here's how it went, and a short video of it.",
+      lede: "To the 35+ people who made it happen, and everyone who followed along, thank you.",
       intro: [
         "Kia ora koutou,",
-        "The tools are made and in each organisation's hands, with training and handover under way, and the teams showed their work at the Showcase Hui on 26 November.",
-        "Before the year ends, we wanted to say thank you to everyone who followed along, and share what came out of it.",
+        "Over five weeks in October and November, local software engineers worked in small teams, each alongside a community organisation on a real problem it brought to us. The tools are made, training and handover are under way, and the teams showed their work at the Showcase Hui on 26 November.",
+        "It took software engineers and volunteers, advisors, an assessment panel, people working behind the scenes, our partners, and the organisations themselves, who gave their time to make the tools fit. We'll be crediting everyone by name on our website.",
       ],
       sections: [
-        // Sets up the three before naming them, so the sections read as answers.
+        // One section, no rules between the tools: they are one piece of work.
         {
           label: "What the teams made",
-          paragraphs: [
-            "Each team was paired with one organisation and started from a real problem that organisation brought to us. Together they worked out what to make, built it with something to try each week, and are now handing it over, with training for the people who'll use it.",
-            "Here's what each organisation now has.",
-          ],
-        },
-        {
-          label: "Tāhuna Glenorchy Dark Sky Sanctuary",
-          paragraphs: [
-            "Volunteers can now record night-sky readings in the field, offline and in the dark, on an app made for exactly that. Good records are what keep the sanctuary's dark sky status, and this makes them easier to collect.",
-          ],
-        },
-        {
-          label: "Whakatipu Reforestation Trust",
-          paragraphs: [
-            "The Trust's planting records now live in one place, with a public map showing where the planting is. Data goes in once, and reports for funders like Trees That Count come straight out of it.",
-          ],
-        },
-        {
-          label: "Queenstown Mountain Bike Club",
-          paragraphs: [
-            "Members can audit trail features against the grading guidelines on their phones, out on the trail. The club also has a register of its assets, so it knows what it looks after and where.",
+          items: [
+            {
+              title: "Tāhuna Glenorchy Dark Sky Sanctuary",
+              text: "Volunteers can now record night-sky readings in the field, offline and in the dark, on an app made for exactly that. Good records are what keep the sanctuary's dark sky status, and this makes them easier to collect.",
+            },
+            {
+              title: "Whakatipu Reforestation Trust",
+              text: "The Trust's planting records now live in one place, with a public map showing where the planting is. Data goes in once, and reports for funders like Trees That Count come straight out of it.",
+            },
+            {
+              title: "Queenstown Mountain Bike Club",
+              text: "Members can audit trail features against the grading guidelines on their phones, out on the trail. The club also has a register of its assets, so it knows what it looks after and where.",
+            },
           ],
         },
         {
@@ -123,21 +115,13 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
           ],
         },
         {
-          label: "Thank you",
-          paragraphs: [
-            "To the Dark Sky Sanctuary, the Reforestation Trust and the Mountain Bike Club, thank you for bringing us real problems and giving your time to make the tools fit.",
-            "All up, 35+ people helped make this happen. That's the software engineers and volunteers who made the tools, the advisors who backed them, the assessment panel, the people who ran things behind the scenes, and the partners who lent their names and their rooms. Thank you for the work and the care you put in. We'll be crediting everyone by name on our website.",
-            CREDIT,
-          ],
-        },
-        {
           label: "What's next",
           paragraphs: [
             "We'd love to do this again. We'll be talking it over in the new year, and we'll be in touch when there's something to share.",
           ],
         },
       ],
-      outro: ["Have a restful break over summer, and we'll see you in the new year."],
+      outro: [CREDIT, "Have a restful break over summer, and we'll see you in the new year."],
       signoff: "Ngā mihi nui\nGiovanni Stephens\nChair, Community Tech Lab",
       logos: CREDIT_WALL,
       bulk: {

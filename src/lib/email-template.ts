@@ -166,6 +166,9 @@ export type EmailImage = {
 /** Someone else's words, with who said them. */
 export type EmailQuote = { text: string; by: string };
 
+/** A short titled entry, for things that belong together under one label. */
+export type EmailItem = { title: string; text: string };
+
 /* A labelled run of the body, for messages long enough to need finding your
  * place in.
  *
@@ -214,6 +217,8 @@ export type EmailSection = {
   list?: EmailList;
   /** Caret by default; "number" where the order carries meaning. */
   listMarker?: EmailListMarker;
+  /** Titled entries inside one section, with no rules between them. */
+  items?: EmailItem[];
   /** Quotes after the paragraphs, each with its attribution. */
   quotes?: EmailQuote[];
   /** A full-width button closing the section, for the one action the message is for.
@@ -650,6 +655,9 @@ function htmlSection(section: EmailSection): string {
     section.image ? htmlImage(section.image) : "",
     ...(section.paragraphs ?? []).map((text, i) => htmlParagraph(text, i === 0 && !section.image ? 14 : 18)),
     section.list?.length ? htmlList(section.list, 20, section.listMarker) : "",
+    ...(section.items ?? []).map((item, i) =>
+      htmlItem(item, i === 0 && !section.image && !section.paragraphs?.length ? 14 : 24),
+    ),
     ...(section.quotes ?? []).map(htmlAttributedQuote),
     section.meta?.length ? htmlMeta(section.meta, section.metaLabelsFirst) : "",
     section.cta ? htmlCta(section.cta, true) : "",
@@ -778,6 +786,11 @@ function htmlLogoWall(wall: EmailLogoWall): string {
         </td>
       </tr>
     </table>`;
+}
+
+function htmlItem(item: EmailItem, top: number): string {
+  return `<p style="margin:${top}px 0 0;font-family:${DISPLAY};font-size:17px;line-height:1.3;font-weight:700;color:${INK};">${escapeHtml(item.title)}</p>
+${htmlParagraph(item.text, 6)}`;
 }
 
 function htmlAttributedQuote(quote: EmailQuote): string {
@@ -1037,6 +1050,7 @@ export function renderTextEmail(content: EmailContent): string {
     }
     for (const paragraph of section.paragraphs ?? []) blocks.push(wrap(paragraph));
     if (section.list?.length) blocks.push(textList(section.list, section.listMarker));
+    for (const item of section.items ?? []) blocks.push(`${wrap(item.title)}\n${wrap(item.text)}`);
     for (const quote of section.quotes ?? []) {
       blocks.push(`${wrap(`\u201C${quote.text}\u201D`)}\n${wrap(quote.by)}`);
     }

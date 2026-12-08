@@ -65,7 +65,7 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
       intro: [
         "Kia ora koutou,",
         "Over five weeks in October and November, local software engineers worked in small teams, each alongside a community organisation on a real problem it brought to us. The tools are made, training and handover are under way, and the teams showed their work at the Showcase Hui on 26 November.",
-        "It took software engineers and volunteers, advisors, an assessment panel, people working behind the scenes, our partners, and the organisations themselves, who gave their time to make the tools fit. We'll be crediting everyone by name on our website.",
+        "It took software engineers and volunteers, advisors, an assessment panel, a steering group, people working behind the scenes, our partners, and the organisations themselves, who gave their time to make the tools fit. We'll be crediting everyone by name on our website.",
       ],
       sections: [
         // One section, no rules between the tools: they are one piece of work.

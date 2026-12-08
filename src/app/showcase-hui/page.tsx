@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { PhotoGallery } from "@/components/PhotoGallery";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import { Body, Eyebrow, Heading, Lede, Note } from "@/components/Typography";
@@ -55,21 +55,14 @@ export default function ShowcaseHuiPage() {
 
       <Section flush>
         <Reveal>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {PHOTOS.map((photo, i) => (
-              <Image
-                key={photo.file}
-                src={`/images/showcase-hui/${photo.file}.jpg`}
-                alt={photo.alt}
-                width={1600}
-                height={1067}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                quality={90}
-                priority={i < 3}
-                className="h-auto w-full rounded-card"
-              />
-            ))}
-          </div>
+          <PhotoGallery
+            photos={PHOTOS.map((p) => ({
+              src: `/images/showcase-hui/${p.file}.jpg`,
+              alt: p.alt,
+              width: 2400,
+              height: 1600,
+            }))}
+          />
           <Note muted className="mt-5">
             Photos by Jade Lillian Creative.
           </Note>

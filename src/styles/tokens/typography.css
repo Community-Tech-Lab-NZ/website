@@ -1,5 +1,5 @@
 :root{
-  /* Families come from next/font (see fonts.css). Fallbacks preserved.
+  /* Families are self-hosted (see fonts.css). Fallbacks preserved.
      The --ff-* names are deliberately outside Tailwind's --font-* namespace. */
   --font-display:var(--ff-archivo),system-ui,sans-serif;      /* headlines, nav, buttons, eyebrows */
   --font-body:var(--ff-source-sans),system-ui,sans-serif;     /* all paragraphs, long-form */

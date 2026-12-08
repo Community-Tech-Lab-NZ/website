@@ -279,13 +279,12 @@ if (!ALL) console.log("\nPass --all to build the spares as well.");
 /* THE 2026 WRAP-UP, from the full-size originals in ../QRC 2 (copied into
  * assets/photos as qrc-<file>.jpg; see ../QRC/catalogue.md for what each shows).
  *
- * Email at 2x, unlike the photos above: at 1x the hero looked soft on every
- * phone. Quality drops to pay for it, which a photograph of people in daylight
- * hides far better than a night sky would. */
+ * Email at 2x and q86 with full chroma, no sharpening: lower settings and
+ * sharpening both read as soft or crunchy on faces this small. q86 is
+ * indistinguishable from q95 at 2x zoom and about half the weight. */
 const QRC = "Jade Lillian Creative";
 const WRAP_EMAIL = [
-  // Twenty small faces: q64 smeared them, so the hero gets more.
-  { out: "wrap-hero", src: "qrc-025A0557.jpg", w: 600, ratio: 3 / 2, quality: 76 },
+  { out: "wrap-hero", src: "qrc-025A0557.jpg", w: 600, ratio: 3 / 2 },
   { out: "wrap-dark-sky-team", src: "qrc-025A0088.jpg", w: EMAIL_W, ratio: 3 / 2 },
   // The montage: three squares in one row.
   { out: "wrap-montage-presenters", src: "qrc-025A0134.jpg", w: 172, ratio: 1 },
@@ -297,8 +296,7 @@ for (const p of WRAP_EMAIL) {
   const out = await sharp(join(SRC, p.src))
     .rotate()
     .resize({ width: p.w * 2, height: h * 2, fit: "cover", position: "centre" })
-    .sharpen({ sigma: 0.6 }) // restores edge detail lost in the 4-5x downscale
-    .jpeg({ quality: p.quality ?? 64, mozjpeg: true })
+    .jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: "4:4:4" })
     .toBuffer();
   writeFileSync(join(OUT_EMAIL, `${p.out}.jpg`), out);
   built.push({ name: p.out, use: "wrap-up", w: p.w, h, emailKb: out.length / 1024, siteKb: 0 });
@@ -319,14 +317,15 @@ for (const p of WRAP_EMAIL) {
   const poster = await sharp(join(ROOT, "public", "video", "promo-poster.jpg"))
     .resize({ width: w * 2, height: h * 2, fit: "cover" })
     .composite([{ input: play }])
-    .jpeg({ quality: 64, mozjpeg: true })
+    .jpeg({ quality: 86, mozjpeg: true, chromaSubsampling: "4:4:4" })
     .toBuffer();
   writeFileSync(join(OUT_EMAIL, "promo-poster-play.jpg"), poster);
   built.push({ name: "promo-poster-play", use: "wrap-up", w, h, emailKb: poster.length / 1024, siteKb: 0 });
 }
 
-/* The site gallery at /showcase-hui. 1600px 3:2 JPEGs; next/image makes the
- * smaller sizes and the WebP. Order here is the order on the page. */
+/* The site gallery at /showcase-hui. 1600px 3:2 JPEGs at q92, the source
+ * next/image re-encodes from (AVIF/WebP at q90), so keep it near lossless.
+ * Order here is the order on the page. */
 const GALLERY = [
   "025A0557", "025A0088", "025A0289", "025A0223", "025A0134", "025A0022",
   "025A0540", "025A0662", "025A0574", "025A9634", "025A9822", "025A0598",
@@ -338,7 +337,7 @@ for (const file of GALLERY) {
   const out = await sharp(join(SRC, `qrc-${file}.jpg`))
     .rotate()
     .resize({ width: 1600, height: Math.round(1600 / RATIO), fit: "cover" })
-    .jpeg({ quality: 80, mozjpeg: true })
+    .jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: "4:4:4" })
     .toBuffer();
   writeFileSync(join(OUT_GALLERY, `${file}.jpg`), out);
   galleryKb += out.length / 1024;
@@ -352,9 +351,11 @@ console.log(`Gallery: ${GALLERY.length} photographs, ${galleryKb.toFixed(0)}KB, 
 
 for (const use of new Set(built.map((b) => b.use).filter(Boolean))) {
   const total = built.filter((b) => b.use === use).reduce((sum, b) => sum + b.emailKb, 0);
-  if (total > 300) {
+  // The wrap-up runs at 2x and q86 by choice; quality won over weight there.
+  const ceiling = use === "wrap-up" ? 600 : 300;
+  if (total > ceiling) {
     throw new Error(
-      `The ${use} photographs come to ${total.toFixed(0)}KB, over the 300KB ceiling. Drop the quality or crop tighter.`,
+      `The ${use} photographs come to ${total.toFixed(0)}KB, over the ${ceiling}KB ceiling. Drop the quality or crop tighter.`,
     );
   }
 }

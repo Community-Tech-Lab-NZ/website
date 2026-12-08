@@ -67,6 +67,8 @@ function escapeSource(text: string): string {
 }
 
 const nextConfig: NextConfig = {
+  // AVIF first for weight; 90 is for photographs where 75 shows (the gallery).
+  images: { formats: ["image/avif", "image/webp"], qualities: [75, 90] },
   async redirects() {
     /* Routes are listed here rather than imported from src/lib/site.ts: the
      * config is loaded by the build before any path alias exists, and a stray

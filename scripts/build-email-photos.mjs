@@ -192,18 +192,20 @@ const PHOTOS = [
   },
 
   /* THE 2026 WRAP-UP. Showcase Hui, 26 November, picked from the QRC set
-   * (see ../QRC/catalogue.md). Both are already 3:2. */
+   * (see ../QRC/catalogue.md). All already 3:2. The hero runs the card's full
+   * 600px rather than the 536px column; 2x came to 221KB on its own. */
+  {
+    out: "hui-group-terrace",
+    src: "hui-group-terrace.jpg", // QRC/025A0557.jpg
+    alt: "Everyone from the Showcase Hui together on the QRC terrace, with the mountain behind and a sapling held up in the middle",
+    credit: "Jade Lillian Creative",
+    emailW: 600,
+    use: "wrap-up",
+  },
   {
     out: "hui-dark-sky-team",
     src: "hui-dark-sky-team.jpg", // QRC/025A0088.jpg
     alt: "The Dark Sky team at the front of the room at QRC, with their sky quality readings app on the big screen",
-    credit: "Jade Lillian Creative",
-    use: "wrap-up",
-  },
-  {
-    out: "hui-audience-applause",
-    src: "hui-audience-applause.jpg", // QRC/025A0540.jpg
-    alt: "People in the audience smiling and applauding a team at the Showcase Hui",
     credit: "Jade Lillian Creative",
     use: "wrap-up",
   },
@@ -257,7 +259,7 @@ for (const photo of SELECTED) {
   mkdirSync(OUT_EMAIL, { recursive: true });
   mkdirSync(OUT_SITE, { recursive: true });
 
-  const email = await render(EMAIL_W, "email");
+  const email = await render(photo.emailW ?? EMAIL_W, "email");
   writeFileSync(join(OUT_EMAIL, `${photo.out}.jpg`), email.data);
 
   const siteJpeg = await render(SITE_W, "site");

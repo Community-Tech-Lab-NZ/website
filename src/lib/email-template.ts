@@ -256,6 +256,8 @@ export type EmailContent = {
   /** The inbox preview line. Without one, clients pull the first words of the
    *  body, which is the heading again. */
   preheader: string;
+  /** A photograph across the full 600px, between the gold rule and the card. */
+  hero?: EmailImage;
   /** Space Mono label above the heading. */
   eyebrow: string;
   heading: string;
@@ -572,6 +574,18 @@ function htmlImage(image: EmailImage): string {
         <td>${linked}${credit}</td>
       </tr>
     </table>`;
+}
+
+/* The hero: edge to edge across the card, no side padding, credit tucked under
+ * it on white so it reads as part of the card that follows. */
+function htmlHero(image: EmailImage): string {
+  const img = `<img src="${escapeHtml(image.src)}" width="${image.w}" height="${image.h}" alt="${escapeHtml(image.alt)}" style="display:block;border:0;outline:none;text-decoration:none;width:100%;max-width:100%;height:auto;font-family:${BODY};font-size:13px;line-height:1.5;color:${INK_MUTED};">`;
+  const credit = image.credit
+    ? `<p class="ctl-pad" style="margin:0;padding:8px 32px 0;font-family:${MONO};font-size:10px;line-height:1.4;letter-spacing:0.12em;text-transform:uppercase;color:${INK_MUTED};">${escapeHtml(image.credit)}</p>`
+    : "";
+  return `        <tr>
+          <td style="background-color:${WHITE};border-left:1px solid ${HAIRLINE};border-right:1px solid ${HAIRLINE};">${img}${credit}</td>
+        </tr>`;
 }
 
 /* A numbered list. See `EmailList`.
@@ -957,7 +971,7 @@ export function renderHtmlEmail(content: EmailContent): string {
         <!-- The 2px Kōwhai rule under the header. The one gold thing. -->
         <tr>
           <td style="background-color:${KOWHAI};height:2px;line-height:2px;font-size:2px;">&nbsp;</td>
-        </tr>
+        </tr>${content.hero ? `\n${htmlHero(content.hero)}` : ""}
 
         <tr>
           <td class="ctl-pad" style="background-color:${WHITE};padding:40px 32px;border-left:1px solid ${HAIRLINE};border-right:1px solid ${HAIRLINE};border-bottom:1px solid ${HAIRLINE};">
@@ -985,6 +999,9 @@ export function renderHtmlEmail(content: EmailContent): string {
 export function renderTextEmail(content: EmailContent): string {
   const blocks: string[] = [
     wrap(content.heading),
+    ...(content.hero
+      ? [wrap(`[${content.hero.alt}${content.hero.credit ? `. Photograph by ${content.hero.credit}` : ""}]`)]
+      : []),
     ...(content.lede ? [wrap(content.lede)] : []),
     ...content.intro.map((entry) =>
       typeof entry === "string" ? wrap(entry) : textList(entry.list, entry.marker),

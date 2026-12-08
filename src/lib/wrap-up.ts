@@ -21,11 +21,11 @@ const HUI_TEAM: EmailImage = {
   credit: "Jade Lillian Creative",
 };
 
-const HUI_AUDIENCE: EmailImage = {
-  src: `${PHOTOS}/hui-audience-applause.jpg`,
-  alt: "People in the audience smiling and applauding a team at the Showcase Hui",
-  w: 536,
-  h: 357,
+const HERO: EmailImage = {
+  src: `${PHOTOS}/hui-group-terrace.jpg`,
+  alt: "Everyone from the Showcase Hui together on the QRC terrace, with the mountain behind and a sapling held up in the middle",
+  w: 600,
+  h: 400,
   credit: "Jade Lillian Creative",
 };
 
@@ -58,15 +58,24 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
     content: {
       preheader:
         "Three new tools for local community organisations, the Showcase Hui, and our short video, out for the first time.",
+      hero: HERO,
       eyebrow: "2026 wrap-up",
       heading: "Community Tech Lab 2026 is Wrapped Up",
-      lede: "Over five weeks this spring, three teams of local software engineers built free tools for three Queenstown Lakes community organisations. Here's how it went, and a short video of it.",
+      lede: "Over five weeks in October and November, three teams of local software engineers built free tools for three Queenstown Lakes community organisations. Here's how it went, and a short video of it.",
       intro: [
         "Kia ora koutou,",
         "The tools are made and in each organisation's hands, with training and handover under way, and the teams showed their work at the Showcase Hui on 26 November.",
         "Before the year ends, we wanted to say thank you to everyone who followed along, and share what came out of it.",
       ],
       sections: [
+        // Sets up the three before naming them, so the sections read as answers.
+        {
+          label: "What the teams made",
+          paragraphs: [
+            "Each team was paired with one organisation and started from a real problem that organisation brought to us. Together they worked out what to make, built it with something to try each week, and are now handing it over, with training for the people who'll use it.",
+            "Here's what each organisation now has.",
+          ],
+        },
         {
           label: "Tāhuna Glenorchy Dark Sky Sanctuary",
           paragraphs: [
@@ -92,8 +101,6 @@ export function wrapUpBroadcast(listReason: string = LIST_REASON.showcaseReminde
             "On 26 November we got together at Queenstown Resort College to see the work. Each team presented its tool alongside the organisation it was made for, and the night carried on over food and drinks. Thank you to QRC for hosting us, and to everyone who came along.",
           ],
         },
-        // A section of its own so the second photo sits under the paragraph, not stacked on the first.
-        { label: "On the night", image: HUI_AUDIENCE },
         {
           label: "Watch the video",
           image: POSTER,

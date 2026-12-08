@@ -323,9 +323,9 @@ for (const p of WRAP_EMAIL) {
   built.push({ name: "promo-poster-play", use: "wrap-up", w, h, emailKb: poster.length / 1024, siteKb: 0 });
 }
 
-/* The site gallery at /showcase-hui. 1600px 3:2 JPEGs at q92, the source
- * next/image re-encodes from (AVIF/WebP at q90), so keep it near lossless.
- * Order here is the order on the page. */
+/* The site gallery at /showcase-hui. 2400px 3:2 JPEGs at q90, big enough for
+ * the full-screen viewer; next/image re-encodes them as AVIF/WebP at q90, so
+ * keep the source near lossless. Order here is the order on the page. */
 const GALLERY = [
   "025A0557", "025A0088", "025A0289", "025A0223", "025A0134", "025A0022",
   "025A0540", "025A0662", "025A0574", "025A9634", "025A9822", "025A0598",
@@ -336,8 +336,8 @@ let galleryKb = 0;
 for (const file of GALLERY) {
   const out = await sharp(join(SRC, `qrc-${file}.jpg`))
     .rotate()
-    .resize({ width: 1600, height: Math.round(1600 / RATIO), fit: "cover" })
-    .jpeg({ quality: 92, mozjpeg: true, chromaSubsampling: "4:4:4" })
+    .resize({ width: 2400, height: Math.round(2400 / RATIO), fit: "cover" })
+    .jpeg({ quality: 90, mozjpeg: true, chromaSubsampling: "4:4:4" })
     .toBuffer();
   writeFileSync(join(OUT_GALLERY, `${file}.jpg`), out);
   galleryKb += out.length / 1024;

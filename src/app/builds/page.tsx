@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { ExternalLink } from "@/components/ExternalLink";
@@ -192,8 +193,9 @@ export default function BuildsPage() {
               <Eyebrow className="mb-4">26 November</Eyebrow>
               <Heading level={3}>Showcase Hui</Heading>
               <Body className="mt-4">
-                All three are demonstrated in public at the Showcase Hui, which FLINT
-                Queenstown is running as its Q4 event. It is free to come along.
+                {isShowcaseAhead()
+                  ? "All three are demonstrated in public at the Showcase Hui, which FLINT Queenstown is running as its Q4 event. It is free to come along."
+                  : "All three were shown in public at the Showcase Hui on 26 November, at Queenstown Resort College, as FLINT Queenstown's Q4 event."}
               </Body>
               {isShowcaseAhead() ? (
                 <>
@@ -204,7 +206,13 @@ export default function BuildsPage() {
                     RSVP on Humanitix
                   </Button>
                 </>
-              ) : null}
+              ) : (
+                <Body className="mt-4">
+                  <Link href="/showcase-hui" className={LINK}>
+                    Photos from the night
+                  </Link>
+                </Body>
+              )}
             </div>
             <div>
               <Eyebrow className="mb-4">Open source</Eyebrow>

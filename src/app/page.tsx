@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { AudiencePath } from "@/components/AudiencePath";
 import { Button } from "@/components/Button";
 import { ClosingCta } from "@/components/ClosingCta";
@@ -116,6 +117,36 @@ export default function HomePage() {
         </Reveal>
       </Section>
       <SectionRule variant="gold" />
+
+      {/* The promo, linked from the 2026 wrap-up email as /#video. No speech, so
+          no captions. AV1 first for the browsers that take it, H.264 behind it. */}
+      <Section id="video">
+        <Reveal>
+          <Eyebrow as="h2" className="mb-5">Community Tech Lab 2026</Eyebrow>
+          <video
+            controls
+            playsInline
+            preload="none"
+            poster="/video/promo-poster.jpg"
+            width={1920}
+            height={1080}
+            aria-label="Community Tech Lab 2026, a 40 second video"
+            className="h-auto w-full rounded-card bg-ink"
+          >
+            <source src="/video/promo-1440p-av1.mp4" type='video/mp4; codecs="av01.0.12M.10"' />
+            <source src="/video/promo-1080p.mp4" type="video/mp4" />
+            <a href="/video/promo-1080p.mp4">Download the video</a>
+          </video>
+          <Note muted className="mt-4">
+            <Link
+              href="/showcase-hui"
+              className="ctl-link-grow text-ink underline decoration-kowhai underline-offset-[var(--link-underline-offset)] hover:decoration-fern"
+            >
+              Photos from the Showcase Hui
+            </Link>
+          </Note>
+        </Reveal>
+      </Section>
 
       {/* The three, once announced. Same order as the email and unnumbered;
           see CHOSEN. */}

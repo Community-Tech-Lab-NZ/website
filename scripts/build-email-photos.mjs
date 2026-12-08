@@ -276,6 +276,78 @@ if (!ALL) console.log("\nPass --all to build the spares as well.");
  * photographs are the whole weight of this email. 300KB is about two seconds on
  * a bad 4G connection, which is the point at which images start arriving after
  * the reader has finished reading. */
+/* THE 2026 WRAP-UP, from the full-size originals in ../QRC 2 (copied into
+ * assets/photos as qrc-<file>.jpg; see ../QRC/catalogue.md for what each shows).
+ *
+ * Email at 2x, unlike the photos above: at 1x the hero looked soft on every
+ * phone. Quality drops to pay for it, which a photograph of people in daylight
+ * hides far better than a night sky would. */
+const QRC = "Jade Lillian Creative";
+const WRAP_EMAIL = [
+  { out: "wrap-hero", src: "qrc-025A0557.jpg", w: 600, ratio: 3 / 2 },
+  { out: "wrap-dark-sky-team", src: "qrc-025A0088.jpg", w: EMAIL_W, ratio: 3 / 2 },
+  // The montage: three squares in one row.
+  { out: "wrap-montage-presenters", src: "qrc-025A0134.jpg", w: 172, ratio: 1 },
+  { out: "wrap-montage-applause", src: "qrc-025A0540.jpg", w: 172, ratio: 1 },
+  { out: "wrap-montage-terrace", src: "qrc-025A0662.jpg", w: 172, ratio: 1 },
+];
+for (const p of WRAP_EMAIL) {
+  const h = Math.round(p.w / p.ratio);
+  const out = await sharp(join(SRC, p.src))
+    .rotate()
+    .resize({ width: p.w * 2, height: h * 2, fit: "cover", position: "centre" })
+    .jpeg({ quality: 64, mozjpeg: true })
+    .toBuffer();
+  writeFileSync(join(OUT_EMAIL, `${p.out}.jpg`), out);
+  built.push({ name: p.out, use: "wrap-up", w: p.w, h, emailKb: out.length / 1024, siteKb: 0 });
+}
+
+/* The video poster, with a play button baked in: email cannot play video and a
+ * CSS overlay does not survive Outlook or Gmail. 16:9, at 2x. */
+{
+  const w = EMAIL_W;
+  const h = Math.round((w * 9) / 16);
+  const r = 34;
+  const play = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${w * 2}" height="${h * 2}" viewBox="0 0 ${w} ${h}">
+      <circle cx="${w / 2}" cy="${h / 2}" r="${r}" fill="#14211A" fill-opacity="0.88"/>
+      <polygon points="${w / 2 - 10},${h / 2 - 15} ${w / 2 - 10},${h / 2 + 15} ${w / 2 + 16},${h / 2}" fill="#F3EFE3"/>
+    </svg>`,
+  );
+  const poster = await sharp(join(ROOT, "public", "video", "promo-poster.jpg"))
+    .resize({ width: w * 2, height: h * 2, fit: "cover" })
+    .composite([{ input: play }])
+    .jpeg({ quality: 64, mozjpeg: true })
+    .toBuffer();
+  writeFileSync(join(OUT_EMAIL, "promo-poster-play.jpg"), poster);
+  built.push({ name: "promo-poster-play", use: "wrap-up", w, h, emailKb: poster.length / 1024, siteKb: 0 });
+}
+
+/* The site gallery at /showcase-hui. 1600px 3:2 JPEGs; next/image makes the
+ * smaller sizes and the WebP. Order here is the order on the page. */
+const GALLERY = [
+  "025A0557", "025A0088", "025A0289", "025A0223", "025A0134", "025A0022",
+  "025A0540", "025A0662", "025A0574", "025A9634", "025A9822", "025A0598",
+];
+const OUT_GALLERY = join(ROOT, "public", "images", "showcase-hui");
+mkdirSync(OUT_GALLERY, { recursive: true });
+let galleryKb = 0;
+for (const file of GALLERY) {
+  const out = await sharp(join(SRC, `qrc-${file}.jpg`))
+    .rotate()
+    .resize({ width: 1600, height: Math.round(1600 / RATIO), fit: "cover" })
+    .jpeg({ quality: 80, mozjpeg: true })
+    .toBuffer();
+  writeFileSync(join(OUT_GALLERY, `${file}.jpg`), out);
+  galleryKb += out.length / 1024;
+}
+
+console.log(`\nWrap-up (email at 2x, credit ${QRC}):`);
+for (const b of built.filter((b) => b.use === "wrap-up")) {
+  console.log(`  ${b.name.padEnd(28)} w: ${b.w}, h: ${b.h}   email ${b.emailKb.toFixed(0)}KB`);
+}
+console.log(`Gallery: ${GALLERY.length} photographs, ${galleryKb.toFixed(0)}KB, in ${OUT_GALLERY}\n`);
+
 for (const use of new Set(built.map((b) => b.use).filter(Boolean))) {
   const total = built.filter((b) => b.use === use).reduce((sum, b) => sum + b.emailKb, 0);
   if (total > 300) {

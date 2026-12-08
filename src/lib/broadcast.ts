@@ -201,7 +201,7 @@ export const CREDIT_WALL = {
  * fallback is not defensive: Queenstown Coders Connect has no website and is
  * deliberately absent from that map, so the unlinked branch is a real partner's
  * normal rendering and not an error path. */
-const partnerLink = (name: string) => {
+export const partnerLink = (name: string) => {
   const href = PARTNER_URLS[name];
   return href ? `[${name}](${href})` : name;
 };

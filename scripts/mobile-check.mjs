@@ -49,6 +49,7 @@ const WIDTHS = [320, 359, 360, 390, 430];
 const ROUTES = [
   "/",
   "/about",
+  "/showcase-hui",
   "/organisations",
   "/developers",
   "/apply",

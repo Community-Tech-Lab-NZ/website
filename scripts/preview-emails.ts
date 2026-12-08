@@ -33,6 +33,7 @@ import {
 import { renderHtmlEmail, renderTextEmail } from "../src/lib/email-template";
 import { showcaseInviteBroadcast } from "../src/lib/showcase-invite";
 import { showcaseReminderBroadcast } from "../src/lib/showcase-reminder";
+import { wrapUpBroadcast } from "../src/lib/wrap-up";
 import {
   applicationCopy,
   communityConfirmation,
@@ -229,6 +230,7 @@ const messages: { name: string; message: Message }[] = [
   },
   { name: "18-showcase-invite", message: showcaseInviteBroadcast() },
   { name: "19-showcase-reminder", message: showcaseReminderBroadcast() },
+  { name: "20-wrap-up", message: wrapUpBroadcast() },
 ];
 
 mkdirSync(OUT, { recursive: true });

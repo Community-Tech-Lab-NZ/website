@@ -3,7 +3,7 @@ import { ROUTES, SITE_URL } from "@/lib/site";
 
 /* sitemap.xml
  *
- * Seven static routes. /apply is weighted just below the home page because it is
+ * The static routes. /apply is weighted just below the home page because it is
  * the page the site exists to deliver people to.
  *
  * lastModified is deliberately omitted rather than set to the build time: every

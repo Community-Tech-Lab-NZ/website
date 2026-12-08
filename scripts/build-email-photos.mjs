@@ -284,7 +284,8 @@ if (!ALL) console.log("\nPass --all to build the spares as well.");
  * hides far better than a night sky would. */
 const QRC = "Jade Lillian Creative";
 const WRAP_EMAIL = [
-  { out: "wrap-hero", src: "qrc-025A0557.jpg", w: 600, ratio: 3 / 2 },
+  // Twenty small faces: q64 smeared them, so the hero gets more.
+  { out: "wrap-hero", src: "qrc-025A0557.jpg", w: 600, ratio: 3 / 2, quality: 76 },
   { out: "wrap-dark-sky-team", src: "qrc-025A0088.jpg", w: EMAIL_W, ratio: 3 / 2 },
   // The montage: three squares in one row.
   { out: "wrap-montage-presenters", src: "qrc-025A0134.jpg", w: 172, ratio: 1 },
@@ -296,7 +297,8 @@ for (const p of WRAP_EMAIL) {
   const out = await sharp(join(SRC, p.src))
     .rotate()
     .resize({ width: p.w * 2, height: h * 2, fit: "cover", position: "centre" })
-    .jpeg({ quality: 64, mozjpeg: true })
+    .sharpen({ sigma: 0.6 }) // restores edge detail lost in the 4-5x downscale
+    .jpeg({ quality: p.quality ?? 64, mozjpeg: true })
     .toBuffer();
   writeFileSync(join(OUT_EMAIL, `${p.out}.jpg`), out);
   built.push({ name: p.out, use: "wrap-up", w: p.w, h, emailKb: out.length / 1024, siteKb: 0 });

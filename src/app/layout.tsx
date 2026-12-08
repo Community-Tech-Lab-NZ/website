@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo, Source_Sans_3, Space_Mono } from "next/font/google";
+import { Archivo, Space_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RouteFade } from "@/components/RouteFade";
@@ -23,20 +23,6 @@ const archivo = Archivo({
   variable: "--ff-archivo",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const sourceSans = Source_Sans_3({
-  variable: "--ff-source-sans",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  /* Normal only. The italic face was declared, downloaded and PRELOADED on
-     every route, and nothing rendered it: no <em>, no <i>, no font-style rule,
-     no italic utility anywhere in src. That is a preloaded font file on the
-     critical path of every page for a face the site never draws.
-     Re-add the moment something genuinely needs italics — but a real <em>
-     should land in the markup in the same commit. */
-  style: ["normal"],
   display: "swap",
 });
 
@@ -180,9 +166,17 @@ export default function RootLayout({
   return (
     <html
       lang="en-NZ"
-      className={`${archivo.variable} ${sourceSans.variable} ${spaceMono.variable} h-full`}
+      className={`${archivo.variable} ${spaceMono.variable} h-full`}
     >
       <head>
+        {/* Source Sans 3 is self-hosted from public/fonts; see tokens/fonts.css. */}
+        <link
+          rel="preload"
+          href="/fonts/source-sans-3-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin=""
+        />
         {/* .ctl-rise starts at opacity 0 and is revealed by an
             IntersectionObserver. Without JS nothing would ever reveal it, so
             neutralise the class entirely rather than leave a civic site blank. */}

@@ -130,10 +130,9 @@ export function PhotoGallery({ photos }: { photos: GalleryPhoto[] }) {
               sizes="100vw"
               className="h-auto max-h-[calc(100dvh-13rem)] w-auto max-w-full rounded-card object-contain"
             />
-            {/* The description is announced, not shown: it's written for screen readers. */}
-            <p className="font-meta text-body-sm text-oat/60" aria-live="polite">
-              <span className="sr-only">{photo.alt}. </span>
-              {(index ?? 0) + 1} of {photos.length}
+            {/* Announced on each step, not shown. */}
+            <p className="sr-only" aria-live="polite">
+              {photo.alt}. {(index ?? 0) + 1} of {photos.length}
             </p>
 
             <button

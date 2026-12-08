@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo, Space_Mono } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { RouteFade } from "@/components/RouteFade";
@@ -15,23 +14,8 @@ import {
 } from "@/lib/structured-data";
 import "./globals.css";
 
-/* Three faces, fixed jobs, no fourth. The --ff-* variable names stay clear of
-   Tailwind's --font-* theme namespace; tokens/typography.css maps them onto
-   --font-display / --font-body / --font-mono. */
-
-const archivo = Archivo({
-  variable: "--ff-archivo",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800", "900"],
-  display: "swap",
-});
-
-const spaceMono = Space_Mono({
-  variable: "--ff-space-mono",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-  display: "swap",
-});
+/* Three faces, fixed jobs, no fourth. All self-hosted from public/fonts and
+   declared in tokens/fonts.css. */
 
 /* Phone browser chrome.
  *
@@ -166,17 +150,12 @@ export default function RootLayout({
   return (
     <html
       lang="en-NZ"
-      className={`${archivo.variable} ${spaceMono.variable} h-full`}
+      className="h-full"
     >
       <head>
-        {/* Source Sans 3 is self-hosted from public/fonts; see tokens/fonts.css. */}
-        <link
-          rel="preload"
-          href="/fonts/source-sans-3-latin.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin=""
-        />
+        {/* The two faces every page draws first; see tokens/fonts.css. */}
+        <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href="/fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossOrigin="" />
         {/* .ctl-rise starts at opacity 0 and is revealed by an
             IntersectionObserver. Without JS nothing would ever reveal it, so
             neutralise the class entirely rather than leave a civic site blank. */}

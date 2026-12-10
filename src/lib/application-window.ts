@@ -214,15 +214,15 @@ export function isAnnounced(now: Date = new Date()): boolean {
 export const ANNOUNCED_COPY = {
   tag: "Applications closed",
   tone: "neutral" as const,
-  label: "The three builds are underway",
+  label: "The 2026 programme has wrapped up",
   // A literal rather than BUILDS_PATH: announcement.ts pulls in the email code.
   cta: { label: "Meet the three", href: "/builds" },
-  heading: "The three are chosen",
+  heading: "The three were chosen",
   body: "Applications closed on 31 August and the three builds were announced on 24 September. Everyone who applied has had a reply.",
   /* Questions only. Whether there is a second round is not decided, so
    * nothing here invites problems for one. */
   contact: {
-    lead: "Applications for this round are closed. For a question about the programme, write to Giovanni at",
+    lead: "Applications for Community Tech Lab 2026 closed on 31 August. For a question about the programme, write to Giovanni at",
     email: LATE_APPLICATION_EMAIL,
     rest: "",
   },

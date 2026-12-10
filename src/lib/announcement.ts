@@ -149,7 +149,7 @@ export const CHOSEN: ChosenBuild[] = [
     // 2,150 square kilometres is not a number anyone guesses.
     who: "A subgroup of the Glenorchy Heritage and Museum Group, certified by DarkSky International in February this year, covering about 2,150 square kilometres at the head of Lake Whakatipu.",
     problem:
-      "Keeping the certification means measuring how dark the sky actually is. Meter readings are taken at fixed sites, four compass points at a time, written down by hand, and typed up later into a spreadsheet that lives with one person. It takes two people every time.",
+      "Keeping the certification means measuring how dark the sky actually is. Meter readings were taken at fixed sites, four compass points at a time, written down by hand, and typed up later into a spreadsheet that lived with one person. It took two people every time.",
     image: {
       src: `${PHOTOS}/dark-sky-aurora.jpg`,
       alt: "An aurora over the mountains at the head of Lake Whakatipu, pink columns rising into a green sky",
@@ -162,7 +162,7 @@ export const CHOSEN: ChosenBuild[] = [
     name: "Whakatipu Reforestation Trust",
     slug: "reforestation-volunteers",
     url: "https://wrtqt.org.nz/",
-    short: "Seed, nursery, planting and survival records in Excel files that cannot talk to each other.",
+    short: "Seed, nursery, planting and survival records in Excel files that could not talk to each other.",
     place: "Kelvin Heights",
     who: "A volunteer powered trust running the Jean Malpas nursery since 2013, growing around 10,000 native plants a year and putting more than 140,000 into the ground across some 70 sites since 2015.",
     // "Cannot talk to each other" is the trust's own phrase and it is better
@@ -179,7 +179,7 @@ export const CHOSEN: ChosenBuild[] = [
      * miscounted in the email announcing it is a bad first impression. Put the
      * figure back if someone confirms it. */
     problem:
-      "Every record the trust has, covering seed collection, the nursery stages, where things were planted and what survived, sits in Excel files that cannot talk to each other. The question it most wants to answer, whether what it planted is still alive, is the hardest one to ask.",
+      "Every record the trust had, covering seed collection, the nursery stages, where things were planted and what survived, sat in Excel files that could not talk to each other. The question it most wanted to answer, whether what it planted is still alive, was the hardest one to ask.",
     image: {
       src: `${PHOTOS}/reforestation-volunteers.jpg`,
       alt: "Volunteers potting up seedlings at the Jean Malpas nursery, in low winter sun",
@@ -198,7 +198,7 @@ export const CHOSEN: ChosenBuild[] = [
     // rather than any year, and that is worth a clause: it explains why a club
     // that has managed for twenty-two years needs something now.
     problem:
-      "New national trail guidelines introduced this year require regular audits. At the moment an audit is notes and photos taken on the trail and typed up afterwards into a Word template, and the annual inspection of every wooden trail feature runs the same way through a spreadsheet.",
+      "New national trail guidelines introduced this year require regular audits. An audit was notes and photos taken on the trail and typed up afterwards into a Word template, and the annual inspection of every wooden trail feature ran the same way through a spreadsheet.",
     image: {
       src: `${PHOTOS}/mtb-ridgeline.jpg`,
       alt: "Three mountain bikers on a tussock ridgeline above Lake Whakatipu at sunrise",

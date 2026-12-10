@@ -47,15 +47,23 @@ export default function NotFound() {
           <CaretList
             items={[
               announced
-                ? { content: "The three builds this round", href: "/builds" }
+                ? { content: "The three builds", href: "/builds" }
                 : {
                     content: open
                       ? "Apply, if applications are open"
                       : "What happens now applications have closed",
                     href: "/apply",
                   },
-              { content: "What is involved for community organisations", href: "/organisations" },
-              { content: "The paid developer roles", href: "/developers" },
+              {
+                content: announced
+                  ? "How the organisations took part"
+                  : "What is involved for community organisations",
+                href: "/organisations",
+              },
+              {
+                content: announced ? "How the developer teams worked" : "The paid developer roles",
+                href: "/developers",
+              },
               { content: "Why the programme exists", href: "/about" },
               { content: "Programme terms", href: "/terms" },
             ]}

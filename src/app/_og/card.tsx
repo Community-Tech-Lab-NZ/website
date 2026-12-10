@@ -29,7 +29,7 @@ export async function renderCard({
   headline,
   eyebrow,
   footerLeft = "Queenstown Lakes · Aotearoa New Zealand",
-  footerRight = "Applications open 15 to 31 August",
+  footerRight = "The 2026 programme",
 }: CardProps) {
   const archivo = await readFile(join(process.cwd(), "src/app/_og/Archivo-ExtraBold.ttf"));
 

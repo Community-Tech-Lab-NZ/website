@@ -17,9 +17,17 @@ const BASE_NAV: NavItem[] = [
   { href: "/about", label: "About" },
 ];
 
+/* Once announced, the audience pages are records, not invitations. */
+const RECORD_NAV: NavItem[] = [
+  { href: "/builds", label: "The builds" },
+  { href: "/organisations", label: "Organisations" },
+  { href: "/developers", label: "Developers" },
+  { href: "/about", label: "About" },
+];
+
 /** The builds lead the nav once they are public. */
 export function nav(announced: boolean = isAnnounced()): NavItem[] {
-  return announced ? [{ href: "/builds", label: "The builds" }, ...BASE_NAV] : BASE_NAV;
+  return announced ? RECORD_NAV : BASE_NAV;
 }
 
 export type FooterColumn = {
@@ -62,11 +70,11 @@ export function footerColumns(now: Date = new Date()): FooterColumn[] {
   const cta = getSiteCopy(now).cta;
   const first: FooterColumn = isAnnounced(now)
     ? {
-        title: "This round",
+        title: "The 2026 programme",
         links: [
           { label: "The builds", href: "/builds" },
-          { label: "For organisations", href: "/organisations" },
-          { label: "For developers", href: "/developers" },
+          { label: "Organisations", href: "/organisations" },
+          { label: "Developers", href: "/developers" },
         ],
       }
     : {
@@ -108,7 +116,12 @@ export function footerColumns(now: Date = new Date()): FooterColumn[] {
  * so the card keeps itself current. `past` is the label once it has happened.
  * October and November are NZDT, hence +13:00. */
 const TIMELINE_STEPS: { date: string; label: string; past?: string; ends: string }[] = [
-  { date: "15 to 31 Aug", label: "Applications open", ends: "2026-09-01T00:00:00+12:00" },
+  {
+    date: "15 to 31 Aug",
+    label: "Applications open",
+    past: "Applications were open",
+    ends: "2026-09-01T00:00:00+12:00",
+  },
   {
     date: "1 to 18 Sep",
     label: "A local panel reads every application",
@@ -122,7 +135,12 @@ const TIMELINE_STEPS: { date: string; label: string; past?: string; ends: string
     // Follows the site's own switch, override included.
     ends: "announced",
   },
-  { date: "28 Sep to 9 Oct", label: "Working out exactly what gets built", ends: "2026-10-10T00:00:00+13:00" },
+  {
+    date: "28 Sep to 9 Oct",
+    label: "Working out exactly what gets built",
+    past: "Worked out exactly what to build",
+    ends: "2026-10-10T00:00:00+13:00",
+  },
   { date: "12 Oct to 13 Nov", label: "Five-week build, something to try each week", ends: "2026-11-14T00:00:00+13:00" },
   { date: "26 Nov", label: "Showcase Hui, the three tools demonstrated", ends: "2026-11-27T00:00:00+13:00" },
 ];
@@ -137,5 +155,3 @@ export function timeline(now: Date = new Date()): TimelineStep[] {
 
 export const FOOTER_NOTE =
   "A Startup Queenstown Lakes programme, funded by the QLDC Economic Diversification Fund";
-
-export const OPEN_SOURCE_NOTE = "Everything we build is open source";

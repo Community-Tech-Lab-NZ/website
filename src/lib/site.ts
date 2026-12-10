@@ -65,7 +65,7 @@ export const SITE_URL = resolveSiteUrl();
 export const SITE_NAME = "Community Tech Lab";
 
 export const SITE_DESCRIPTION =
-  "A civic tech initiative in the Queenstown Lakes District. We pair senior developer mentors with juniors to build open-source digital tools for local community organisations.";
+  "A civic tech programme in the Queenstown Lakes District. In 2026 it paired senior developer mentors with juniors to build digital tools for local community organisations.";
 
 /** Routes in the sitemap, most important first.
  *

@@ -101,7 +101,7 @@ export function programmeSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     description:
-      "A civic tech programme pairing senior developer mentors with juniors to build three custom, open-source digital tools for community organisations in the Queenstown Lakes district, at no cost to the organisations.",
+      "A civic tech programme that paired senior developer mentors with juniors to build three custom digital tools for community organisations in the Queenstown Lakes district, at no cost to the organisations.",
     parentOrganization: { "@id": `${SITE_URL}/#organization` },
     startDate: "2026-08-15",
     endDate: "2026-11-26",
@@ -192,7 +192,7 @@ export function showcaseEventSchema() {
     "@type": "Event",
     name: "Community Tech Lab Showcase Hui",
     description:
-      "The three tools built during the programme are demonstrated publicly, hosted by FLINT Queenstown.",
+      "The three tools built during the programme were demonstrated publicly, hosted by FLINT Queenstown.",
     startDate: SHOWCASE_START,
     endDate: SHOWCASE_END,
     eventStatus: "https://schema.org/EventScheduled",

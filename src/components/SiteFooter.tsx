@@ -4,7 +4,7 @@ import { Drift } from "./Drift";
 import { ExternalLink } from "./ExternalLink";
 import { FunderCredit } from "./FunderCredit";
 import { AnimatedLockup } from "./AnimatedLockup";
-import { footerColumns, FOOTER_NOTE, OPEN_SOURCE_NOTE } from "@/lib/navigation";
+import { footerColumns, FOOTER_NOTE } from "@/lib/navigation";
 
 /* Site footer on Ink: primary lockup, link columns, funder credit.
  *
@@ -102,9 +102,6 @@ export function SiteFooter() {
           <div className="max-w-[var(--footer-note-max)] md:text-right">
             <WordKnockText className="font-meta text-label uppercase text-muted-inverse">
               {FOOTER_NOTE}
-            </WordKnockText>
-            <WordKnockText className="mt-2 font-meta text-label uppercase text-muted-inverse">
-              {OPEN_SOURCE_NOTE}
             </WordKnockText>
           </div>
         </div>

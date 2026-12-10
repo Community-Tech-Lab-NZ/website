@@ -36,15 +36,14 @@ import { getSiteCopy, getWindowState, isAnnounced } from "@/lib/application-wind
 
 export const metadata: Metadata = {
   description:
-    "Local developers build software for community organisations across the Queenstown Lakes district, at no cost to the organisation.",
+    "In 2026, local developers built software for community organisations across the Queenstown Lakes district, at no cost to the organisations.",
 };
 
 function heroStats(announced: boolean) {
   return [
-    { figure: "3", label: announced ? "Tools being built" : "Tools to be built" },
+    { figure: "3", label: announced ? "Tools built" : "Tools to be built" },
     { figure: "6", label: "Paid developer seats" },
     { figure: "5 weeks", label: "One build, start to finish" },
-    { figure: "Open source", label: "Free to reuse" },
   ];
 }
 
@@ -55,13 +54,18 @@ const HOW_IT_RUNS = [
   "Bugs fixed free for six weeks after you get it, and the code is yours",
 ];
 
+const HOW_IT_RAN = [
+  "Every application was read by a panel of local tech and community people",
+  "Each team agreed exactly what to build with its organisation, before anyone wrote code",
+  "Five weeks of building, with something to try each week, then training at handover",
+  "Six weeks of free bug fixes after handover",
+];
+
 export default function HomePage() {
   const state = getWindowState();
   const announced = isAnnounced();
   const cta = getSiteCopy().cta;
-  const howItRuns = announced
-    ? ["Every application was read by a panel of local tech and community people", ...HOW_IT_RUNS.slice(1)]
-    : HOW_IT_RUNS;
+  const howItRuns = announced ? HOW_IT_RAN : HOW_IT_RUNS;
 
   return (
     <>
@@ -153,7 +157,7 @@ export default function HomePage() {
       {announced ? (
         <Section>
           <Reveal>
-            <Eyebrow as="h2" className="mb-5">This round</Eyebrow>
+            <Eyebrow as="h2" className="mb-5">The three builds</Eyebrow>
             {/* Each card spans four rows via subgrid, so the one-liners start
                 on the same line however many lines a name wraps to. No row
                 gap: the margins below space the rows, and mb-6 on the last
@@ -189,7 +193,7 @@ export default function HomePage() {
         <Reveal>
           {/* Was "Two ways in", which framed the programme as a pair of doors
               you had to pick between. "Get involved" is an invitation. */}
-          <Eyebrow as="h2" className="mb-5">{announced ? "How it works" : "Get involved"}</Eyebrow>
+          <Eyebrow as="h2" className="mb-5">{announced ? "How it worked" : "Get involved"}</Eyebrow>
           {/* min(): a bare minmax(320px,1fr) track does not shrink below its
               minimum, so on a phone narrower than 320 plus gutters the card
               pushed out of the container and took the whole page into
@@ -197,23 +201,31 @@ export default function HomePage() {
           <div className="grid grid-fit gap-6">
             <AudiencePath
               audience="community"
-              eyebrow="For community organisations"
+              eyebrow={announced ? "The organisations" : "For community organisations"}
               title={
                 announced
-                  ? "One real problem. A local team builds the tool to fix it."
+                  ? "Three real problems. Local teams built the tools to fix them."
                   : "Tell us a problem. A local team builds you the tool to fix it."
               }
               blurb={
                 announced
-                  ? "Each team works out what to build with its organisation, builds it around the way they already work, and trains their people to use it. It costs the organisation nothing."
+                  ? "Each team worked out what to build with its organisation, built it around the way they already worked, and trained their people to use it. It cost the organisations nothing."
                   : "We work out what to build with you, build it around the way you already work, and train your people to use it. It costs your organisation nothing."
               }
-              points={[
-                "No cost to your organisation",
-                "One to two hours a week, from one person at your end",
-                "Training, written instructions, and six weeks of free fixes",
-              ]}
-              actionLabel="See what's involved"
+              points={
+                announced
+                  ? [
+                      "No cost to the organisation",
+                      "One to two hours a week, from one person there",
+                      "Training, written instructions, and six weeks of free fixes",
+                    ]
+                  : [
+                      "No cost to your organisation",
+                      "One to two hours a week, from one person at your end",
+                      "Training, written instructions, and six weeks of free fixes",
+                    ]
+              }
+              actionLabel={announced ? "What it involved" : "See what's involved"}
               actionHref="/organisations"
             />
             {/* The title used to lead on the rate, which sold the seat as a
@@ -226,15 +238,31 @@ export default function HomePage() {
                 opening words of the blurb and the first point. */}
             <AudiencePath
               audience="developer"
-              eyebrow="For developers"
-              title="Five weeks building a tool a local organisation actually needs"
-              blurb="Six paid seats across three teams, three senior and three junior, plus intern places. You build alongside local developers you rarely get to work with, roughly 12 hours a week after the ski season closes."
-              points={[
-                "Paid contract with Startup Queenstown Lakes, at community rates",
-                "A senior developer on the build beside you",
-                "An open repo, and locals using what you built",
-              ]}
-              actionLabel="See the roles"
+              eyebrow={announced ? "The developers" : "For developers"}
+              title={
+                announced
+                  ? "Five weeks building tools local organisations actually needed"
+                  : "Five weeks building a tool a local organisation actually needs"
+              }
+              blurb={
+                announced
+                  ? "Six paid seats across three teams, three senior and three junior, plus intern places. They built alongside local developers they rarely get to work with, roughly 12 hours a week after the ski season closed."
+                  : "Six paid seats across three teams, three senior and three junior, plus intern places. You build alongside local developers you rarely get to work with, roughly 12 hours a week after the ski season closes."
+              }
+              points={
+                announced
+                  ? [
+                      "Paid contract with Startup Queenstown Lakes, at community rates",
+                      "A senior developer leading each team",
+                      "Locals using what they built",
+                    ]
+                  : [
+                      "Paid contract with Startup Queenstown Lakes, at community rates",
+                      "A senior developer on the build beside you",
+                      "Locals using what you built",
+                    ]
+              }
+              actionLabel={announced ? "How the teams worked" : "See the roles"}
               actionHref="/developers"
             />
           </div>
@@ -252,21 +280,21 @@ export default function HomePage() {
               </Heading>
               <Body className="mt-4">
                 The district has good developers, particularly early in their careers,
-                who rarely get paid local work with real users. They take this on at
-                community rates, well under commercial, because the work is worth doing.
-                This programme is what puts them in a room with experienced local
-                engineers and with the organisations that need the work done.
+                who rarely get paid local work with real users. They took this on at
+                community rates, well under commercial, because the work was worth doing.
+                The programme put them in a room with experienced local engineers and
+                with the organisations that needed the work done.
               </Body>
             </div>
             <div>
               <Eyebrow className="mb-4">Built once, used by many</Eyebrow>
               <Heading level={3} as="h2">
-                Everything is <span className="ctl-sweep-gold">open source</span>
+                Chosen to help <span className="ctl-sweep-gold">more than one</span>
               </Heading>
               <Body className="mt-4">
-                Only three tools get built, so each one {announced ? "was" : "is"} chosen
-                partly on how many organisations it could serve. If five need the same thing, the aim is to
-                build it once so all five can use it, rather than once for one of them.
+                Only three tools were built, so each one was chosen partly on how many
+                organisations it could serve. If five needed the same thing, the aim was
+                to build it once so all five could use it, rather than once for one of them.
               </Body>
             </div>
           </div>
@@ -278,7 +306,7 @@ export default function HomePage() {
         <Reveal>
           <div className="grid grid-cols-1 items-start gap-9 lg:grid-aside">
             <div>
-              <Eyebrow className="mb-4">How it runs</Eyebrow>
+              <Eyebrow className="mb-4">{announced ? "How it ran" : "How it runs"}</Eyebrow>
               <Heading level={2}>
                 Planned properly and led by senior developers, not a rushed side project
               </Heading>
@@ -287,8 +315,8 @@ export default function HomePage() {
                 one picked so more than one organisation can use it. Each{" "}
                 {announced ? "was" : "is"} matched with a small team of local
                 developers, led by a senior developer. The programme
-                is run by Startup Queenstown Lakes and funded by the Queenstown Lakes
-                District Council Economic Diversification Fund.
+                {announced ? " was" : " is"} run by Startup Queenstown Lakes and funded by
+                the Queenstown Lakes District Council Economic Diversification Fund.
               </Body>
               <div className="mt-6">
                 <CaretList items={howItRuns} />
@@ -306,8 +334,8 @@ export default function HomePage() {
           <SectionRule variant="hairline" draw={false} className="mb-7" />
           <PartnerRow eyebrow="Delivered with" />
           <Note muted className="mt-5">
-            Startup Queenstown Lakes leads the programme, holds the funding, and is who
-            developers contract to.
+            Startup Queenstown Lakes led the programme, held the funding, and was who
+            developers contracted to.
           </Note>
           {/* No FunderCredit here — it sits in the footer of every page,
               which keeps the mandatory credit while avoiding it appearing

@@ -36,9 +36,9 @@ const PEOPLE: Person[] = [
     role: "Delivery lead",
     accent: true,
     paragraphs: [
-      "Pradeesh runs the programme day to day. He holds a PhD in computer science from the University of Otago, specialising in natural language processing, and teaches AI and generative AI courses at Queenstown Resort College.",
-      "He is responsible for delivery: recruitment, the build schedule, technical standards across the three teams, and getting everything handed over properly.",
-      "His research background is in how people actually write and speak, rather than how software wishes they would, which is a useful instinct in a programme where most of the work is understanding a problem before building anything. He also sits closest to the developers coming through Queenstown Resort College, so he sees which of them are ready for real client work.",
+      "Pradeesh ran the programme day to day. He holds a PhD in computer science from the University of Otago, specialising in natural language processing, and teaches AI and generative AI courses at Queenstown Resort College.",
+      "He was responsible for delivery: recruitment, the build schedule, technical standards across the three teams, and getting everything handed over properly.",
+      "His research background is in how people actually write and speak, rather than how software wishes they would, which was a useful instinct in a programme where most of the work was understanding a problem before building anything. He also sits closest to the developers coming through Queenstown Resort College, so he sees which of them are ready for real client work.",
     ],
     links: [
       { kind: "website", href: "https://www.prasys.info/" },
@@ -53,7 +53,7 @@ const PEOPLE: Person[] = [
     paragraphs: [
       "Giovanni founded Queenstown Coders Connect, the district's regular meet-up for local developers, and chairs FLINT Queenstown, the local branch of TUANZ. He works as a software engineer building AI systems.",
       "From 2024 to 2026 he was community investment adviser at Queenstown Lakes District Council, managing the community fund and designing The Funding Series, a capability programme helping community groups become more financially sustainable. That work meant sitting across the table from a lot of local organisations and hearing the same thing repeatedly: the problem was not always money, it was that the tools they needed did not exist at a price they could pay.",
-      "He also advised Queenstown Resort College on its data and machine learning programmes, which is part of why QRC students have a guaranteed place in this cohort.",
+      "He also advised Queenstown Resort College on its data and machine learning programmes, which is part of why QRC students had a guaranteed place in the 2026 cohort.",
     ],
     links: [
       { kind: "website", href: "https://www.giovanni-stephens.com/" },
@@ -78,26 +78,26 @@ function PartnerName({ name }: { name: string }) {
 
 const PARTNER_ROLES = [
   <span key="sql">
-    <PartnerName name="Startup Queenstown Lakes" /> leads the programme, holds the funding and
-    contracts the developers.
+    <PartnerName name="Startup Queenstown Lakes" /> led the programme, held the funding and
+    contracted the developers.
   </span>,
   <span key="qcc">
-    <PartnerName name="Queenstown Coders Connect" /> provides technical leadership, mentoring
+    <PartnerName name="Queenstown Coders Connect" /> provided technical leadership, mentoring
     and developer recruitment.
   </span>,
   <span key="flint">
-    <PartnerName name="FLINT Queenstown" /> brings mentorship and hosts the closing Showcase Hui
-    as its Q4 event.
+    <PartnerName name="FLINT Queenstown" /> brought mentorship and hosted the closing Showcase
+    Hui as its Q4 event.
   </span>,
   <span key="qrc">
-    <PartnerName name="Queenstown Resort College" /> supports recruitment and learning pathways,
-    and reserves a place in the cohort for a current student or recent graduate.
+    <PartnerName name="Queenstown Resort College" /> supported recruitment and learning
+    pathways, and reserved a place in the cohort for a current student or recent graduate.
   </span>,
   <span key="huddl">
-    <PartnerName name="huddl" /> connects the programme to the not-for-profit sector.
+    <PartnerName name="huddl" /> connected the programme to the not-for-profit sector.
   </span>,
   <span key="tq">
-    <PartnerName name="Technology Queenstown" /> advises on the wider ecosystem and employer
+    <PartnerName name="Technology Queenstown" /> advised on the wider ecosystem and employer
     connections.
   </span>,
 ];
@@ -165,8 +165,8 @@ export default function AboutPage() {
               other&rsquo;s answer.
             </Body>
             <Body className="mx-auto mt-4">
-              This programme is the attempt to solve both at once. Community organisations
-              get something they could not otherwise afford. Local developers get paid
+              This programme was the attempt to solve both at once. Community organisations
+              got something they could not otherwise afford. Local developers got paid
               work at a community rate, mentoring, and a reason to be in a room together.
             </Body>
           </div>
@@ -175,7 +175,7 @@ export default function AboutPage() {
 
       <Section flush>
         <Reveal>
-          <Eyebrow as="h2" className="mb-5">Who is behind it</Eyebrow>
+          <Eyebrow as="h2" className="mb-5">Who was behind it</Eyebrow>
           {/* min(…,100%) so the 320px track can give on a narrow phone. Without
               it the card kept its minimum, hung past the gutter and put the
               page into horizontal scroll. */}
@@ -213,9 +213,9 @@ export default function AboutPage() {
 
       <Section flush>
         <Reveal>
-          <Eyebrow className="mb-4">Who is involved</Eyebrow>
+          <Eyebrow className="mb-4">Who was involved</Eyebrow>
           <Heading level={3} as="h2">
-            Six organisations deliver Community Tech Lab{" "}
+            Six organisations delivered Community Tech Lab{" "}
             <span className="ctl-sweep-gold">together</span>
           </Heading>
           <div className="mt-6">

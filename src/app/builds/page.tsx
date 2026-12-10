@@ -62,20 +62,16 @@ export const metadata: Metadata = {
   // here are for the organisations rather than for the programme.
   title: "The three chosen problems",
   description:
-    "Tāhuna Glenorchy Dark Sky Sanctuary, Whakatipu Reforestation Trust and Queenstown Mountain Bike Club. The three problems chosen for the first Community Tech Lab build round.",
+    "Tāhuna Glenorchy Dark Sky Sanctuary, Whakatipu Reforestation Trust and Queenstown Mountain Bike Club. The three problems chosen for Community Tech Lab 2026.",
   alternates: { canonical: "/builds" },
 };
 
-/* The future only, matching the email's table.
- *
- * Not the site's TIMELINE, which starts at applications and whose first three
- * rows are now history. A reader arriving here wants to know what is coming,
- * and a list whose top half has already happened buries it. */
-const WHAT_HAPPENS_NEXT = [
-  { date: "28 Sep to 9 Oct", label: "Designing each solution, with the organisation" },
-  { date: "12 Oct to 13 Nov", label: "Building it, with something to try each week" },
-  { date: "From 13 Nov", label: "Handover, with training and written instructions" },
-  { date: "26 Nov", label: "Showcase Hui, where all three are demonstrated" },
+// From the announcement on: the applications rows are already told above.
+const HOW_IT_RAN = [
+  { date: "28 Sep to 9 Oct", label: "Designing each solution, with the organisation", done: true },
+  { date: "12 Oct to 13 Nov", label: "Building it, with something to try each week", done: true },
+  { date: "From 13 Nov", label: "Handover, with training and written instructions", done: true },
+  { date: "26 Nov", label: "Showcase Hui, where all three were demonstrated", done: true },
 ];
 
 export default function BuildsPage() {
@@ -92,16 +88,16 @@ export default function BuildsPage() {
       />
 
       <Section drift="hero" className="pb-7">
-        {/* Undated, so the eyebrow still reads right in November. */}
-        <Eyebrow className="mb-4">This round</Eyebrow>
+        <Eyebrow className="mb-4">Community Tech Lab 2026</Eyebrow>
         <Heading level={1} fluid className="max-w-[var(--page-heading-max)]">
-          The three are chosen.
+          The three chosen problems.
         </Heading>
         <Lede className="mt-6">
           Announced on 24 September. Every application was read by a local panel, and
-          these are the three problems going to a build: chosen on how much difference it would
-          make, whether other organisations in the district share the problem, and
-          whether five weeks is honestly enough to do something useful about it.
+          these were the three problems that went to a build: chosen on how much
+          difference it would make, whether other organisations in the district shared the
+          problem, and whether five weeks was honestly enough to do something useful
+          about it.
         </Lede>
       </Section>
 
@@ -162,23 +158,23 @@ export default function BuildsPage() {
         <Reveal>
           <div className="grid grid-cols-1 items-start gap-9 lg:grid-aside">
             <div>
-              <Heading level={2}>What happens now</Heading>
+              <Heading level={2}>What happened next</Heading>
               <Body className="mt-5">
-                We have an idea of the shape of each solution. What each will do, and how
-                they will work exactly, has yet to be designed. Between 28 September and
-                9 October each team will sit down with their organisation and work that
-                out with them, before anything gets built.
+                Each team went in with an idea of the shape of its solution. Between
+                28 September and 9 October each one sat down with its organisation and
+                worked out with them what it would do and how it would work, before
+                anything was built.
               </Body>
               <Body className="mt-4">
-                From 12 October there are five weeks of building, with something for the
-                organisation to try at the end of each week. Then comes the handover,
-                with training and written instructions for the people who will use it.
+                From 12 October there were five weeks of building, with something for the
+                organisation to try at the end of each week. Then came the handover, with
+                training and written instructions for the people who use it.
               </Body>
             </div>
 
             <Card tone="light" accentRule>
-              <Eyebrow className="mb-5">What happens next</Eyebrow>
-              <Timeline steps={WHAT_HAPPENS_NEXT} />
+              <Eyebrow className="mb-5">How it ran</Eyebrow>
+              <Timeline steps={HOW_IT_RAN} />
             </Card>
           </div>
         </Reveal>
@@ -187,7 +183,7 @@ export default function BuildsPage() {
       <Section flush>
         <Reveal>
           <SectionRule variant="hairline" draw={false} className="mb-7" />
-          <Heading level={2}>Follow along</Heading>
+          <Heading level={2}>See the work</Heading>
           <div className="mt-6 grid grid-fit gap-8">
             <div>
               <Eyebrow className="mb-4">26 November</Eyebrow>
@@ -215,11 +211,15 @@ export default function BuildsPage() {
               )}
             </div>
             <div>
-              <Eyebrow className="mb-4">Open source</Eyebrow>
-              <Heading level={3}>Free for anyone to reuse</Heading>
+              <Eyebrow className="mb-4">40 seconds</Eyebrow>
+              <Heading level={3}>The video</Heading>
               <Body className="mt-4">
-                Everything made is open source, so what gets built for these three is
-                there for any other organisation in the district to pick up and use.
+                A short video of Community Tech Lab 2026, from the build to the Hui.
+              </Body>
+              <Body className="mt-4">
+                <Link href="/#video" className={LINK}>
+                  Watch the video
+                </Link>
               </Body>
             </div>
           </div>
